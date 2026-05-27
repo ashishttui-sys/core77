@@ -1,0 +1,27 @@
+package com.mundo.utils.auth;
+
+import java.util.HashSet;
+import org.lsposed.lsparanoid.Obfuscate;
+
+@Obfuscate
+public final class Auth {
+
+    public static final HashSet<String> AUTH_PKG_SET = new HashSet<String>();
+
+    static {
+        // Twitter / X
+        AUTH_PKG_SET.add("com.twitter.android");
+        AUTH_PKG_SET.add("com.x.android");
+        
+        // Facebook
+        AUTH_PKG_SET.add("com.facebook.katana");
+        AUTH_PKG_SET.add("com.facebook.orca");
+        AUTH_PKG_SET.add("com.facebook.lite");
+        AUTH_PKG_SET.add("com.facebook.mlite");
+        AUTH_PKG_SET.add("com.facebook.services");
+        AUTH_PKG_SET.add("com.facebook.system");
+        AUTH_PKG_SET.add("com.facebook.appmanager");
+        AUTH_PKG_SET.add("com.facebook.pages.app");
+        AUTH_PKG_SET.add("com.facebook.work");
+    }
+}

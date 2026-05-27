@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:background="#0A0E27">
+
+    <!-- Matrix Animation -->
+    <com.bgmi.MatrixRainView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.35" />
+
+    <!-- Scan line effect -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/scan_lines"
+        android:alpha="0.05" />
+
+    <!-- Content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="35dp">
+
+        <!-- Logo with border -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="95dp"
+            android:layout_height="95dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="12dp"
+            app:cardBackgroundColor="#1A1A3E"
+            app:strokeColor="#2979FF"
+            app:strokeWidth="1.5dp">
+            
+            <ImageView
+                android:layout_height="match_parent"
+                android:layout_width="match_parent"
+                android:src="@drawable/logo"
+                android:id="@+id/logo"
+                android:padding="16dp"
+                android:scaleType="fitCenter" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Brand -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="MUKHIYA LOADER"
+            android:textColor="#FAFAFA"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:shadowColor="#D9767676"
+            android:shadowRadius="15" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Professional Gaming Access"
+            android:textColor="#78909C"
+            android:textSize="11sp"
+            android:letterSpacing="00" />
+
+        <!-- Input Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="#CC1A1A3E"
+            app:strokeColor="#332979FF"
+            app:strokeWidth="1dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LICENSE KEY"
+                    android:textColor="#90A4AE"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0"
+                    android:layout_marginBottom="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="#0D0D2A"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp">
+                    
+                    <ImageView
+                        android:layout_height="20dp"
+                        android:layout_width="20dp"
+                        android:src="@android:drawable/ic_lock_idle_lock"
+                        android:tint="#2979FF"
+                        android:layout_marginEnd="10dp" />
+
+                    <EditText
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="••••••••••••"
+                        android:textColorHint="#3D5A80"
+                        android:textColor="#E0E0E0"
+                        android:textSize="15sp"
+                        android:inputType="textPassword"
+                        android:id="@+id/userkey"
+                        android:fontFamily="monospace" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="24dp"
+                        android:background="#1A2979FF"
+                        android:layout_marginHorizontal="10dp" />
+
+                    <ImageView
+                        android:layout_height="20dp"
+                        android:layout_width="20dp"
+                        android:src="@drawable/ic_content_paste"
+                        android:tint="#2979FF"
+                        android:id="@+id/paste"
+                        android:padding="0dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackgroundBorderless" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Login Button -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="10dp"
+            app:cardBackgroundColor="#2979FF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="horizontal">
+                
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@android:drawable/ic_media_play"
+                    android:tint="#00FFFFFF"
+                    android:layout_marginEnd="8dp" />
+                
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/login"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:text="KEY AUTHENTICATION"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:letterSpacing="0" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Hidden -->
+        <TextView
+            android:layout_height="0dp"
+            android:layout_width="0dp"
+            android:id="@+id/GetKey"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</FrameLayout>
