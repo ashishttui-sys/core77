@@ -35,8 +35,11 @@ jobs:
       # ─────────────── STEP 1: Build AAR ───────────────
       - name: Inject Panel URL into AAR source
         if: ${{ secrets.PANEL_URL != '' }}
+        env:
+          PANEL_URL: ${{ secrets.PANEL_URL }}
         run: |
-          sed -i "s|https://Zenin-bhai-panel-dalo/connect.php|${{ secrets.PANEL_URL }}|g" \
+          escaped=$(printf '%s\n' "$PANEL_URL" | sed 's/[&/\\]/\\&/g')
+          sed -i "s|https://Zenin-bhai-panel-dalo/connect.php|${escaped}|g" \
             AAR/MundoCore/src/main/java/android/MetaCore/nk.kt
 
       - name: Create AAR local.properties
