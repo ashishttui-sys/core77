@@ -1,0 +1,104 @@
+name: Build AAR + Loader APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Android SDK components
+        run: |
+          yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager \
+            "platforms;android-35" \
+            "platforms;android-34" \
+            "build-tools;35.0.1" \
+            "build-tools;34.0.0" \
+            "ndk;28.2.13676358" \
+            "ndk;24.0.8215888"
+
+      # ─────────────── STEP 1: Build AAR ───────────────
+      - name: Inject Panel URL into AAR source
+        if: ${{ secrets.PANEL_URL != '' }}
+        run: |
+          sed -i "s|https://Zenin-bhai-panel-dalo/connect.php|${{ secrets.PANEL_URL }}|g" \
+            AAR/MundoCore/src/main/java/android/MetaCore/nk.kt
+
+      - name: Create AAR local.properties
+        run: echo "sdk.dir=${ANDROID_HOME}" > AAR/local.properties
+
+      - name: Cache Gradle (AAR)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-aar-${{ hashFiles('AAR/**/*.gradle*', 'AAR/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-aar-
+
+      - name: Build MundoCore AAR
+        working-directory: AAR
+        run: |
+          chmod +x gradlew
+          ./gradlew :MundoCore:assembleRelease --no-daemon --stacktrace
+
+      - name: Locate built AAR
+        id: aar
+        run: |
+          AAR_PATH=$(find AAR/MundoCore/build -name "*.aar" -type f | head -1)
+          echo "AAR found: $AAR_PATH"
+          echo "aar_path=$AAR_PATH" >> "$GITHUB_OUTPUT"
+
+      # ─────────────── STEP 2: Build Loader APK ───────────────
+      - name: Copy AAR to Loader libs
+        run: |
+          mkdir -p MUKHIYALOADER/mundo/app/libs
+          cp "${{ steps.aar.outputs.aar_path }}" MUKHIYALOADER/mundo/app/libs/MundoCore.aar
+          echo "Copied AAR to Loader libs:"
+          ls -la MUKHIYALOADER/mundo/app/libs/
+
+      - name: Create Loader local.properties
+        run: echo "sdk.dir=${ANDROID_HOME}" > MUKHIYALOADER/mundo/local.properties
+
+      - name: Cache Gradle (Loader)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-loader-${{ hashFiles('MUKHIYALOADER/mundo/**/*.gradle*', 'MUKHIYALOADER/mundo/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-loader-
+
+      - name: Build Loader APK
+        working-directory: MUKHIYALOADER/mundo
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+
+      # ─────────────── STEP 3: Upload artifacts ───────────────
+      - name: Upload AAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MundoCore-AAR
+          path: ${{ steps.aar.outputs.aar_path }}
+
+      - name: Upload Loader APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Loader-APK
+          path: MUKHIYALOADER/mundo/app/build/outputs/apk/release/*.apk
